@@ -1,0 +1,180 @@
+.TH KWIN\-X2VNC 1 2026-12-30 "kwin\-x2vnc 0.1.0" "User Commands"
+.SH NAME
+kwin\-x2vnc \- use this mouse and keyboard on a VNC desktop, over the screen edge (KDE Wayland)
+.SH SYNOPSIS
+.B kwin\-x2vnc
+.RI [ options ]
+.IR host : display
+.SH DESCRIPTION
+Push the pointer over an edge of the KDE Plasma Wayland desktop, or into a corner, and the mouse and keyboard
+drive the desktop of a VNC server, as if its screen stood next to this one. Go back over the same edge to
+return. Copied text goes along.
+.PP
+No picture is transferred: the other desktop is meant to be seen on a screen of its own, be it a real one or
+another VNC viewer. The program connects only while the pointer is over there.
+.PP
+It is a separate program that follows
+.BR x2vnc (1),
+which works on X11 only, in its options and behaviour. In an X11 session it refuses to start and refers to the original.
+.PP
+.I host
+may be followed by
+.RI : display
+(display 0 is port 5900; numbers from 100 up are taken as ports) or
+.RI :: port .
+Options may be written with one or two dashes.
+.SH OPTIONS OF X2VNC
+.TP
+.B \-east
+.TQ
+.B \-west
+.TQ
+.B \-north
+.TQ
+.B \-south
+Which edge leads to the other screen. The default is
+.BR \-east .
+.TP
+.BI \-hotkey " key"
+Key that switches over and back, for example
+.B ctrl\-F12
+(the default) or
+.BR s\-a\-c\-F1 ;
+.B none
+for no key. With the portal backend it only switches back. Plasma uses Ctrl+F12 for "Show Desktop" by default; to switch
+over with it, free it in the shortcut settings or choose another key.
+.TP
+.BI \-passwdfile " file"
+Password file made by
+.BR vncpasswd (1).
+If it does not exist, the password is asked for and the file created. Without this option the password is asked
+for at the start if the server wants one.
+.TP
+.BI \-accel " multiplier"
+Pointer speed on the other screen. It is multiplied with a factor calculated from the two screen sizes. The
+default is 1.0.
+.TP
+.BI \-timeout " seconds"
+Come back after this long without input, so that this desktop can blank its screen. 0 means never. The default
+is 590.
+.TP
+.BI \-edgewidth " width"
+0 leaves only the hotkey, which needs
+.BR "\-backend evdev" .
+Other values have no meaning here.
+.TP
+.B \-wheelhack
+Send the mouse wheel as up and down keys.
+.TP
+.B \-reversewheel
+Invert the direction of
+.BR \-wheelhack .
+.TP
+.BI \-scrolllines " lines"
+Key presses for each step of the wheel with
+.BR \-wheelhack .
+The default is 1.
+.TP
+.B \-navhack
+Send the side buttons of the mouse as Alt+Left and Alt+Right.
+.TP
+.B \-mac
+Send the right mouse button as Control+click.
+.TP
+.B \-trimsel
+Trim the spaces around copied text that is a URL.
+.TP
+.B \-version
+Print the version.
+.PP
+The options
+.B "\-shared \-resurface \-noreconnect \-nowheel \-debug \-display \-restingx \-restingy \-noblank \-lockdelay \-desktop"
+are accepted without effect. The options
+.BR "\-listen \-tunnel" " and " \-via
+are not supported; for the latter two, forward the port with
+.BR ssh (1).
+.SH ADDITIONAL OPTIONS
+.TP
+.B \-northeast
+.TQ
+.B \-northwest
+.TQ
+.B \-southeast
+.TQ
+.B \-southwest
+A corner instead of an edge leads to the other screen. The pointer enters at the opposite corner. To come back,
+push sideways there for a short distance.
+.TP
+.BI \-delay " milliseconds"
+Cross over only if the pointer is still at the edge this long after KWin noticed the push. KWin's own delay, 75
+milliseconds unless changed in the screen edge settings, comes first. The default is 0.
+.TP
+.BI \-backend " portal|evdev"
+How the input is captured, see
+.BR BACKENDS .
+The default is
+.BR portal .
+.TP
+.BI \-speed " factor"
+Remote pixels per unit of motion, instead of
+.BR \-accel .
+.TP
+.BI \-escape " key"
+Another key that comes back, for example
+.BR Scroll_Lock .
+.TP
+.BI \-layout " name"
+Keyboard layout, for example
+.B us
+or
+.BR de(nodeadkeys) .
+The default is the first layout of this desktop.
+.TP
+.B \-no\-clipboard
+Do not exchange copied text.
+.SH BACKENDS
+.TP
+.B portal
+Asks for permission through a dialog of the desktop and needs no other rights. It needs Plasma 6.1 or later. Up to
+Plasma 6.6 the dialog appears at every start; later versions can remember the answer if the box in it is ticked. Plasma shows a notification
+at each crossing.
+.TP
+.B evdev
+Takes the devices in
+.I /dev/input
+over directly. The user needs read access to them, which lets every program of that user read all keyboard input,
+passwords included. There is no dialog, the hotkey works in both directions, and there is no pointer acceleration. After
+crossing an edge the local pointer reappears where it left.
+.SH FILES
+.TP
+.I ~/.local/state/x2vnc/restore_token
+Permission remembered by the portal backend.
+.SH EXAMPLES
+The other screen stands to the right:
+.PP
+.RS
+.EX
+kwin\-x2vnc \-passwdfile ~/.vncpasswd otherhost:0
+.EE
+.RE
+.PP
+Through an SSH tunnel, with the other screen to the left:
+.PP
+.RS
+.EX
+ssh \-fN \-L 5901:localhost:5900 otherhost
+kwin\-x2vnc \-west localhost:1
+.EE
+.RE
+.PP
+If the input does not come back for some reason, press the hotkey, or Meta+Shift+Esc with the portal backend, or end
+the program from another computer; the input is then released.
+.SH SECURITY
+VNC does not encrypt: keys typed on the other screen, passwords included, cross the network readably, and a VNC
+password gives little protection. Use a trusted network or an SSH tunnel.
+.SH SEE ALSO
+.BR x2vnc (1),
+.BR vncpasswd (1),
+.BR ssh (1)
+.PP
+https://github.com/zirize/kwin\-x2vnc

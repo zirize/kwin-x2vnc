@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>kwin-x2vnc: x2vnc for KDE Plasma on Wayland</title>
+<meta name="description" content="x2vnc for KDE Plasma 6 on Wayland: push the pointer over the screen edge and your mouse and keyboard control a VNC server. No picture transferred, no software needed on the other computer beyond VNC, x2vnc's command line kept." />
+<meta name="author" content="zirize" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://zirize.github.io/kwin-x2vnc/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://zirize.github.io/kwin-x2vnc/" />
+<meta property="og:title" content="kwin-x2vnc: x2vnc for KDE Plasma on Wayland" />
+<meta property="og:description" content="x2vnc for KDE Plasma 6 on Wayland: push the pointer over the screen edge and your mouse and keyboard control a VNC server. No picture transferred, no software needed on the other computer beyond VNC, x2vnc's command line kept." />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "kwin-x2vnc: x2vnc for KDE Plasma on Wayland",
+  "description": "x2vnc for KDE Plasma 6 on Wayland: push the pointer over the screen edge and your mouse and keyboard control a VNC server. No picture transferred, no software needed on the other computer beyond VNC, x2vnc's command line kept.",
+  "url": "https://zirize.github.io/kwin-x2vnc/",
+  "author": { "@type": "Person", "name": "zirize", "url": "https://github.com/zirize" },
+  "about": ["x2vnc", "KDE Plasma 6", "KWin", "Wayland", "VNC", "InputCapture portal", "software KVM"]
+}
+</script>
+<style>
+:root{--bg:#0f1117;--surface:#1a1d27;--border:#2d3148;--accent:#7c6af7;--accent2:#56c8a0;--text:#e2e4ef;--muted:#8b90b0;--radius:10px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:linear-gradient(135deg,#1a1d27 0%,#12141e 100%);border-bottom:1px solid var(--border);padding:56px 20px 44px;text-align:center}
+header h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+header p{font-size:1.05rem;color:var(--muted);max-width:620px;margin:0 auto 22px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btns a{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:.9rem;font-weight:500}
+.btns a:hover{text-decoration:none;border-color:var(--accent)}
+.btns a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:820px;margin:0 auto;padding:48px 20px;flex:1}
+h2{font-size:1.35rem;margin:44px 0 14px;color:var(--text)}
+h2:first-child{margin-top:0}
+h3{font-size:1.05rem;margin:28px 0 10px;color:var(--accent2)}
+p{margin-bottom:14px;color:var(--text)}
+ul,ol{margin:0 0 16px 22px}
+li{margin-bottom:8px}
+code{font-family:ui-monospace,'Cascadia Code',Menlo,monospace;font-size:.88em;background:#12141e;border:1px solid var(--border);border-radius:5px;padding:1px 6px}
+pre{background:#12141e;border:1px solid var(--border);border-radius:var(--radius);padding:16px;overflow-x:auto;margin-bottom:16px}
+pre code{background:none;border:none;padding:0;font-size:.85rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px}
+.symptoms{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent2);border-radius:var(--radius);padding:20px 24px 8px;margin-bottom:8px}
+.note{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;font-size:.93rem;color:var(--muted)}
+.note strong{color:var(--text)}
+footer{text-align:center;padding:32px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>kwin-x2vnc: x2vnc for KDE Plasma on Wayland</h1>
+  <p><code>kwin-x2vnc</code>: what x2vnc does on X11, for Plasma 6 on Wayland. The other computer needs nothing but a VNC server.</p>
+  <div class="btns">
+    <a class="primary" href="https://github.com/zirize/kwin-x2vnc/releases">Download (.deb)</a>
+    <a href="https://github.com/zirize/kwin-x2vnc">Repository</a>
+  </div>
+</header>
+<main>
+
+<div class="symptoms">
+<p>This is for you if one of these sounds familiar:</p>
+<ul>
+<li>You used <strong>x2vnc</strong> or Win2VNC, moved to a <strong>Wayland</strong> session, and it no longer works.</li>
+<li>Two screens stand side by side, the second one shows a <strong>VNC desktop</strong>, and you want one mouse and keyboard for both.</li>
+<li>Deskflow, Input Leap or Lan Mouse would do, but you <strong>cannot or do not want to install their program</strong> on the other computer.</li>
+<li>A VNC viewer window works, but you do not need the picture: it is already on the other screen.</li>
+</ul>
+</div>
+
+<h2>Why x2vnc does not work on Wayland</h2>
+<p>x2vnc places a thin window along the screen edge, then grabs the X11 pointer and keyboard. Under Wayland a program can do neither: it does not learn where the pointer is, and it cannot take over input for the whole desktop. That is by design, so it cannot be patched around in x2vnc itself.</p>
+
+<h2>How kwin-x2vnc does it</h2>
+<p>Plasma 6.1 and later have an official way for this, the <strong>InputCapture portal</strong>. After you allow it in a dialog, KWin hands mouse and keyboard events to the program while the pointer is “on the other side”. The program sends them on as VNC pointer and key messages. It never asks the server for a picture, so other viewers connected to it are not slowed down.</p>
+
+<h3>Install</h3>
+<p>Plasma 6.1 or later on Wayland is required: Debian 13 or later, Ubuntu/Kubuntu 25.04 or later. Download the package from <a href="https://github.com/zirize/kwin-x2vnc/releases">Releases</a>, then:</p>
+<pre><code>sudo apt install ./kwin-x2vnc_0.1.0_amd64.deb</code></pre>
+<p>On other distributions build it from source; the <a href="https://github.com/zirize/kwin-x2vnc#install">repository</a> says how.</p>
+
+<h3>Use</h3>
+<pre><code>kwin-x2vnc -passwdfile ~/.vncpasswd otherhost:0    # right edge, as in x2vnc
+kwin-x2vnc -south otherhost:0                      # bottom edge
+kwin-x2vnc -southwest otherhost:0                  # bottom left corner</code></pre>
+<p>Push the pointer over the edge to cross. You arrive at the same height on the other screen. Move back over the edge, or press <code>Ctrl-F12</code>, to return. Copied text goes along both ways.</p>
+
+<h2>Coming from x2vnc</h2>
+<table>
+<tr><th>x2vnc</th><th>kwin-x2vnc</th></tr>
+<tr><td><code>-east -west -north -south</code></td><td>the same, east by default; corners added</td></tr>
+<tr><td><code>-hotkey</code>, default Ctrl-F12</td><td>the same, but with the portal it only comes back</td></tr>
+<tr><td><code>-passwdfile</code>, <code>-accel</code>, <code>-timeout</code></td><td>the same</td></tr>
+<tr><td>crosses on touching the edge</td><td>after KWin's short delay (75 ms), with its edge glow</td></tr>
+<tr><td>drops other viewers without <code>-shared</code></td><td>never drops them</td></tr>
+<tr><td><code>-tunnel</code>, <code>-via</code>, <code>-listen</code></td><td>not supported; use <code>ssh -L</code></td></tr>
+</table>
+<p>The <a href="https://github.com/zirize/kwin-x2vnc/blob/main/docs/x2vnc-compat.md">full comparison</a> is in the repository.</p>
+
+<h2>Verify, and limits</h2>
+<p>Started from a terminal, the program prints <code>portal session ready</code> once you have allowed it, and <code>entered 1920x1080</code> (the size of the other desktop) when you cross.</p>
+<ul>
+<li>Up to Plasma 6.6 the permission dialog comes at every start. From Plasma 6.7 on you can tick “Allow restoring on future sessions” and it stays away.</li>
+<li>Plasma shows a notification at every crossing.</li>
+<li>If the input ever does not come back, <code>Meta+Shift+Esc</code> makes KWin end the capture.</li>
+<li>VNC is not encrypted. Use a network you trust or an SSH tunnel.</li>
+</ul>
+
+<div class="note"><strong>Tested on</strong> Debian 13 (Plasma 6.3) and Debian sid (Plasma 6.7) in virtual machines with the package installed and a full Plasma session, and on Ubuntu 26.04 LTS (Plasma 6.6) with the portal backend in a virtual KWin and the evdev backend on a real desktop. The servers were TigerVNC 1.12, 1.15 and 1.16. Pointer and keys were also tried with x11vnc 0.9.17, TightVNC 1.3, wayvnc 0.9 (sway) and QEMU 10.2; with x11vnc and TightVNC the clipboard reaches only the old X cut buffer. Windows and macOS servers have not been tried.</div>
+
+<p>License: GPL-2.0-or-later. Source, documentation and tests are in the <a href="https://github.com/zirize/kwin-x2vnc">repository</a>.</p>
+
+</main>
+<footer>
+  <p>Made by <a href="https://github.com/zirize">zirize</a> &middot; <a href="https://zirize.github.io/">More projects</a></p>
+</footer>
+</body>
+</html>
