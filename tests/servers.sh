@@ -30,10 +30,12 @@ wayvnc)
     unset DISPLAY WAYLAND_DISPLAY SWAYSOCK
     export XDG_RUNTIME_DIR=$D/run WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1
     printf '%s\n' 'output HEADLESS-1 resolution 1280x720' 'default_border none' 'xwayland disable' \
-        "exec wayvnc 127.0.0.1 59$n >$D/log 2>&1" "exec stdbuf -oL wev >$D/events 2>&1" >"$D/config"
+        "exec wayvnc 127.0.0.1 59$n >$D/log 2>&1" >"$D/config"
     sway -c "$D/config" >"$D/sway.log" 2>&1 &
     sleep 1
-    export WAYLAND_DISPLAY=wayland-1 SWAYSOCK=$(echo "$D"/run/sway-ipc.*) ;;
+    export WAYLAND_DISPLAY=wayland-1 SWAYSOCK=$(echo "$D"/run/sway-ipc.*)
+    # Not through sway's exec: that puts it out of reach of the trap, and wev spins at 100% CPU once sway is gone.
+    stdbuf -oL wev >"$D/events" 2>&1 & ;;
 qemu)
     n=74
     qemu-system-x86_64 -nodefaults -vga std -device qemu-xhci -device usb-tablet -m 64 -display none \
